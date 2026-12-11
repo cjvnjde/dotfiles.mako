@@ -25,8 +25,9 @@ format=<b>%s</b>\n%b
 text-alignment=left
 max-visible=4
 max-history=30
+# Enforce finite lifetimes even when apps request persistent or longer popups.
 default-timeout=6000
-ignore-timeout=0
+ignore-timeout=1
 
 on-button-left=invoke-default-action
 on-button-middle=dismiss-all
@@ -39,9 +40,7 @@ default-timeout=4000
 
 [urgency=critical]
 text-color=#f38ba8
-# Critical alerts remain until dismissed, regardless of the sender's timeout.
-default-timeout=0
-ignore-timeout=1
+default-timeout=10000
 
 [hidden]
 format=+%h more notifications

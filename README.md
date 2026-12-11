@@ -3,8 +3,7 @@
 Compact notification cards matching Quickshell's popups: 5px corners,
 subtle 1px Surface 0 borders, Base backgrounds, and small sans-serif text.
 Low-priority text is muted; critical text is red without a bright border.
-Notifications appear at the top right below the 24px bar; critical alerts
-stay visible until dismissed.
+Notifications appear at the top right below the 24px bar and expire automatically.
 
 Repository: [cjvnjde/dotfiles.mako](https://github.com/cjvnjde/dotfiles.mako).
 Managed as the `mako` submodule of [dotfiles](https://github.com/cjvnjde/dotfiles).
@@ -35,14 +34,14 @@ Do not enable it on macOS: mako is a Wayland notification daemon.
 ```sh
 notify-send 'Catppuccin Mocha' 'Your notifications now match your desktop.'
 notify-send -u low 'Background task' 'A subtle, low-priority notification.'
-notify-send -u critical 'Needs attention' 'Right-click to dismiss this alert.'
+notify-send -u critical 'Needs attention' 'This alert expires after 10 seconds.'
 ```
 
 - Left click: invoke the notification's default action, if provided.
 - Right click: dismiss one notification.
 - Middle click: dismiss all notifications.
-- Normal timeout: 6 seconds; low priority: 4 seconds. Sender timeouts are
-  respected except for critical alerts.
+- Popup lifetimes: 4 seconds for low priority, 6 for normal, and 10 for
+  critical. Mako ignores sender timeouts, including requests to stay visible.
 
 ## Notification sound
 
